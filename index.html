@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>금융 리서치 통합 대시보드</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <h1>금융 리서치 통합 대시보드</h1>
+            <div class="update-info">
+                <span class="last-update">최종 업데이트: <span id="lastUpdateDate">2025-08-11</span></span>
+                <span class="total-reports">총 <span id="totalReports">0</span>개 리포트</span>
+            </div>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-tab="company">기업 리포트</button>
+            <button class="tab-button" data-tab="industry">산업 리포트</button>
+            <button class="tab-button" data-tab="regular">정기 리포트</button>
+        </nav>
+
+        <div class="controls-section">
+            <div class="search-filter-container">
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="form-control" placeholder="기업명, 제목으로 검색...">
+                </div>
+                <div class="filter-container">
+                    <select id="opinionFilter" class="form-control">
+                        <option value="">모든 투자의견</option>
+                        <option value="BUY">BUY</option>
+                        <option value="Buy">Buy</option>
+                        <option value="매수">매수</option>
+                        <option value="Neutral">Neutral</option>
+                        <option value="비중확대">비중확대</option>
+                        <option value="Overweight">Overweight</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <main class="main-content">
+            <!-- 기업 리포트 탭 -->
+            <div id="company-tab" class="tab-content active">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>기업명(코드)</th>
+                                <th>증권사/애널리스트</th>
+                                <th>투자의견</th>
+                                <th>목표주가</th>
+                                <th>현재주가</th>
+                                <th>상승률</th>
+                                <th>제목</th>
+                                <th>요약</th>
+                            </tr>
+                        </thead>
+                        <tbody id="companyTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 산업 리포트 탭 -->
+            <div id="industry-tab" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>산업명</th>
+                                <th>증권사/애널리스트</th>
+                                <th>투자의견</th>
+                                <th>제목</th>
+                                <th>요약</th>
+                            </tr>
+                        </thead>
+                        <tbody id="industryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 정기 리포트 탭 -->
+            <div id="regular-tab" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>리포트 유형</th>
+                                <th>증권사/애널리스트</th>
+                                <th>제목</th>
+                                <th>요약</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regularTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- 상세 정보 모달 -->
+        <div id="detailModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">상세 정보</h3>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
